@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Nirmana Batik</title>
+<meta name="claude:search" content="Situs interaktif dan playful tentang nirmana batik: unsur rupa, motif karawo, proses membatik, generator motif, dan kuis tebak motif.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Poppins:wght@400;600&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fbf4e4;--fg:#2e1c0e;--card:#fffaf0;--mut:#7a6048;--ac:#b5472a;--ac2:#1b3768;--line:#e6d3ae}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17120d;--fg:#f4e8d0;--card:#241c14;--mut:#b9a283;--ac:#e8845f;--ac2:#8fb0e8;--line:#3a2d1f}}
+:root[data-theme="dark"]{--bg:#17120d;--fg:#f4e8d0;--card:#241c14;--mut:#b9a283;--ac:#e8845f;--ac2:#8fb0e8;--line:#3a2d1f}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Poppins,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0 0 .5em}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:var(--bg);border-bottom:2px dashed var(--line)}
+nav a{white-space:nowrap;text-decoration:none;color:var(--fg);padding:6px 14px;border-radius:99px;font-size:14px;transition:.2s}
+nav a:hover{background:var(--ac);color:#fff;transform:rotate(-3deg) scale(1.08)}
+section{max-width:1000px;margin:0 auto;padding:64px 20px}
+h2{font-size:clamp(28px,5vw,44px)}
+h2 small{display:block;font:600 13px Poppins;letter-spacing:.2em;color:var(--ac);text-transform:uppercase;margin-bottom:8px}
+.hero{min-height:88vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;max-width:none}
+.hero h1{font-size:clamp(48px,12vw,120px);font-weight:800;position:relative;z-index:2}
+.hero h1 span{display:inline-block;transition:.25s;cursor:pointer}
+.hero h1 span:hover{transform:translateY(-14px) rotate(8deg);color:var(--ac)}
+.hero p{max-width:520px;margin:0 auto 24px;position:relative;z-index:2;color:var(--mut)}
+.orb{position:absolute;width:var(--s);height:var(--s);border-radius:50%;overflow:hidden;left:var(--x);top:var(--y);border:4px solid var(--card);animation:bob var(--d) ease-in-out infinite;cursor:pointer;transition:transform .6s;opacity:.9}
+.orb:hover{transform:rotate(360deg) scale(1.2)}
+@keyframes bob{50%{translate:0 -22px}}
+.btn,.chip{font:600 14px Poppins;border:2px solid var(--fg);background:var(--card);color:var(--fg);padding:8px 16px;border-radius:99px;cursor:pointer;transition:.15s}
+.btn{background:var(--ac);color:#fff;border-color:var(--ac);font-size:16px;padding:12px 26px;text-decoration:none;display:inline-block;position:relative;z-index:2}
+.btn:hover,.chip:hover{transform:translateY(-3px) rotate(-2deg);box-shadow:0 5px 0 var(--fg)}
+.chip.on{background:var(--fg);color:var(--bg)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;transition:.25s}
+.card:hover{transform:translateY(-6px) rotate(-1deg);border-color:var(--ac)}
+.el{cursor:pointer;text-align:center}
+.el img{width:100%;max-width:160px;height:120px;object-fit:cover;border-radius:16px;border:2px solid var(--fg)}
+.el svg{width:90px;height:90px}
+.el p{max-height:0;overflow:hidden;margin:0;transition:.4s;color:var(--mut);font-size:14px;text-align:left}
+.el.on p{max-height:200px;margin-top:10px}
+.play{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:760px){.play{grid-template-columns:260px 1fr}}
+.stage img{width:100%;height:100%;object-fit:cover;display:block}
+.stage{height:340px;border-radius:20px;overflow:hidden;border:3px solid var(--fg)}
+.ctl label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.ref{display:flex;flex-direction:column;gap:8px}
+.ref .no{font:800 40px Fraunces;color:var(--ac);line-height:1}
+.ref .img img{width:100%;height:100%;object-fit:cover;display:block}
+.ref .img{height:200px;border-radius:14px;overflow:hidden;border:2px solid var(--fg)}
+.ref p{margin:0;font-size:14px;color:var(--mut)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.pbar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:14px 0}
+.pbar i{display:block;height:100%;background:var(--ac);transition:.5s}
+.proc{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:760px){.proc{grid-template-columns:1fr 1fr}}
+.game{text-align:center}
+.game .img{width:200px;height:200px;margin:0 auto 14px;border-radius:50%;overflow:hidden;border:4px solid var(--fg);transition:.4s}
+.pop{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.15) rotate(6deg)}}
+footer{text-align:center;padding:40px 20px;color:var(--mut);font-size:14px}
+footer a{color:var(--ac2)}
+</style>
+</head>
+<body>
+<nav><a href="#beranda">Beranda</a><a href="#karya">Tentang Karya</a><a href="#analisis">Analisis Nirmana</a><a href="#referensi">Referensi Batik</a><a href="#proses">Proses</a><a href="#tebak">Tebak Motif</a><a href="#penutup">Penutup</a></nav>
+
+<section class="hero" id="beranda">
+<div id="orbs"></div>
+<div><h1 id="title"></h1><p>Karya Nirmana Batik asal Gorontalo</p><a class="btn" href="#analisis">Mulai bereksplor ✦</a></div>
+</section>
+
+<section id="karya">
+<h2><small>01 · Tentang Karya</small>Apa itu nirmana batik?</h2>
+<p>Nirmana batik adalah karya seni yang menggabungkan unsur-unsur visual seperti titik, garis, bidang, warna, dan ritme ke dalam susunan motif batik. Penyusunannya memperhatikan prinsip desain seperti keseimbangan, irama, kesatuan, proporsi, dan harmoni agar menghasilkan komposisi yang menarik dan memiliki nilai estetika.</p>
+</section>
+
+<section id="analisis">
+<h2><small>02 · Analisis Nirmana</small>Unsur rupa dalam batik</h2>
+<p style="color:var(--mut)">Ketuk kartu untuk melihat peran tiap unsur.</p>
+<div class="grid" id="els"></div>
+<h3 style="margin-top:48px">Lab Motif: susun batikmu</h3>
+<div class="play">
+<div class="ctl">
+<label>Motif</label><div class="row" id="cm"></div>
+<label>Warna</label><div class="row" id="cp"></div>
+<label>Ukuran satuan: <b id="vs">70</b></label><input type="range" id="rs" min="30" max="160" value="70">
+<label>Putaran: <b id="vr">0</b>°</label><input type="range" id="rr" min="0" max="90" value="0">
+<p><button class="chip" id="rnd">🎲 Acak!</button></p>
+</div>
+<div class="stage" id="stage"></div>
+</div>
+<p style="color:var(--mut);font-size:14px">Coba perbesar dan perkecil ukuran: itu ritme. Ganti warna: itu harmoni. Putar: itu arah gerak.</p>
+</section>
+
+<section id="referensi">
+<h2><small>03 · Referensi Batik</small>Lima motif karawo</h2>
+<div class="grid" id="refs"></div>
+</section>
+
+<section id="proses">
+<h2><small>04 · Proses Pembuatan</small>Dari gambar polos jadi batik</h2>
+<div class="steps" id="st"></div>
+<div class="proc"><div class="stage" id="pstage" style="height:auto;aspect-ratio:1/1"></div>
+<div><h3 id="pt"></h3><p id="pd"></p><div class="pbar"><i id="pb"></i></div><button class="btn" id="nx" style="font-size:14px;padding:10px 20px">Langkah berikutnya →</button></div></div>
+</section>
+
+<section id="tebak">
+<h2><small>05 · Main</small>Tebak motif!</h2>
+<div class="card game"><div class="img" id="gi"></div><p>Skor: <b id="gs">0</b> / <b id="gr">0</b></p><div class="row" id="go" style="justify-content:center"></div><p id="gf" style="min-height:28px"></p></div>
+</section>
+
+<section id="penutup">
+<h2><small>06 · Penutup</small>Nirmana Batik: Perpaduan Unsur dan Keindahan</h2>
+<p>Nirmana batik merupakan proses menyusun berbagai unsur visual menjadi sebuah motif yang harmonis. Melalui perpaduan bentuk, garis, dan warna, tercipta sebuah karya yang memiliki keseimbangan, kesatuan, serta nilai estetika.</p>
+</section>
+
+<footer>
+<p><b>Sumber bacaan</b><br>
+<a href="https://jurnalvokasi.ung.ac.id/jvst/index.php/jvst/article/view/8" target="_blank" rel="noopener">Jurnal Vokasi UNG (JVST), artikel 8</a> ·
+<a href="https://ejurnal.ung.ac.id/index.php/jhcj/article/view/32337" target="_blank" rel="noopener">Jambura History and Culture Journal, artikel 32337</a></p>
+<p>✦ Nirmana Batik ✦</p>
+</footer>
+
+<script>
+const P={sogan:{bg:'#ecd9ac',ink:'#5a3519',ac:'#b5712e'},indigo:{bg:'#f3eedf',ink:'#1b3768',ac:'#5a82bd'},merah:{bg:'#6a0f12',ink:'#c1531f',ac:'#e0a64a',hi:'#2a62c4'},hijau:{bg:'#a9c660',ink:'#c1531f',ac:'#e0a64a',hi:'#2a62c4'}};
+const hi=c=>c.hi||'#2a62c4';
+const lf=(x,y,r,l,f,s)=>`<path d="M0 0Q${l*.34} ${-l*.5} 0 ${-l}Q${-l*.34} ${-l*.5} 0 0Z" fill="${f}" stroke="${s}" stroke-width=".5" transform="translate(${x} ${y}) rotate(${r})"/>`;
+const fl=(x,y,c)=>[0,90,180,270].map(a=>lf(x,y,a,6,c.ac,c.ink)).join('')+[45,135,225,315].map(a=>lf(x,y,a,8,hi(c),c.ink)).join('')+`<circle cx="${x}" cy="${y}" r="1.2" fill="${c.bg}" stroke="${c.ink}" stroke-width=".5"/>`;
+const M={
+karawo1:c=>{let s='';for(let a=0;a<360;a+=90)s+=lf(20,20,a+45,15,hi(c),c.ink)+lf(20,20,a,11,c.ac,c.ink);
+ return s+`<circle cx="20" cy="20" r="2" fill="${c.bg}" stroke="${c.ink}" stroke-width=".8"/>`+[[2,2],[38,2],[2,38],[38,38]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.4" fill="${c.ac}"/>`).join('')},
+karawo2:c=>`<path d="M0 40C12 38 14 24 22 19S34 9 40 0" fill="none" stroke="${c.ink}" stroke-width="1.2"/>`
+ +lf(13,33,-55,11,hi(c),c.ink)+lf(13,33,70,9,c.ac,c.ink)
+ +lf(22,19,-60,12,hi(c),c.ink)+lf(22,19,60,10,c.ac,c.ink)
+ +lf(31,11,-50,9,hi(c),c.ink)+lf(31,11,75,8,c.ac,c.ink)
+ +`<path d="M22 19C26 26 32 24 31 20" fill="none" stroke="${c.ink}" stroke-width=".9"/>`
+ +[[5,28],[8,24],[11,21],[30,32],[34,28],[37,24]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1" fill="${c.ac}"/>`).join(''),
+karawo3:c=>`<path d="M0 40H10V30H20V20H30V10H40V0" fill="none" stroke="${c.ac}" stroke-width="2"/><path d="M0 36H10V26H20V16H30V6H40V-4" fill="none" stroke="${c.ink}" stroke-width=".8"/>`+fl(10,10,c)+fl(30,30,c),
+bunga:c=>`<circle cx="20" cy="20" r="11" fill="${c.ac}" stroke="${c.ink}" stroke-width=".8"/>`
+ +[0,45,90,135,180,225,270,315].map(a=>`<circle cx="20" cy="12.5" r="3.4" fill="${c.bg}" stroke="${c.ink}" stroke-width=".6" transform="rotate(${a} 20 20)"/>`).join('')
+ +`<circle cx="20" cy="20" r="4.2" fill="${c.ink}"/><circle cx="20" cy="20" r="1.6" fill="${c.ac}"/>`
+ +lf(0,0,135,10,hi(c),c.ink)+lf(40,0,225,10,hi(c),c.ink)+lf(0,40,45,10,hi(c),c.ink)+lf(40,40,315,10,hi(c),c.ink),
+sulaman:c=>`<g fill="none" stroke="${c.ink}" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="2.2 1.4"><path d="M20 38C20 30 11 28 11 21C11 15 18 15 18 20"/><path d="M20 38C20 30 29 28 29 21C29 15 22 15 22 20"/></g>`
+ +`<path d="M20 0V13M20 38V40" stroke="${c.ink}" stroke-width="1.2"/>`
+ +lf(20,13,0,9,c.ac,c.ink)+lf(20,24,-90,8,hi(c),c.ink)+lf(20,24,90,8,hi(c),c.ink)
+ +`<circle cx="18" cy="20" r="1.2" fill="${c.ac}"/><circle cx="22" cy="20" r="1.2" fill="${c.ac}"/>`
+ +[[1,1],[35,1],[1,35],[35,35]].map(p=>`<path d="M${p[0]} ${p[1]}l3 3M${p[0]+3} ${p[1]}l-3 3" stroke="${c.ac}" stroke-width="1" stroke-linecap="round"/>`).join('')
+};
+const INFO={
+karawo1:['Karawo 1','Bagan pola karawo bermotif bunga mawar dan daun yang disusun melingkar. Tiap kotak pada kertas grafik mewakili satu bagian yang akan disulam.'],
+karawo2:['Karawo 2','Bagan pola dengan bunga empat kelopak, sulur, dan border bertangga di sudutnya. Bentuk geometris dan organik berpadu.'],
+karawo3:['Karawo 3','Bagan pola dengan ornamen besar berbentuk bunga melengkung, lengkap dengan catatan tulisan tangan di pinggirnya.'],
+bunga:['Bunga Karawo','Bunga berwarna kuning keemasan dengan daun biru dan hijau di atas kain merah. Contoh motif bunga pada kain jadi.'],
+sulaman:['Sulaman Karawo','Proses menyulam pada kain yang dipasang di pelingkar. Motif dibentuk sedikit demi sedikit dengan tangan.']};
+const K=Object.keys(M);
+const tile=(n,c)=>`<rect width="40" height="40" fill="${c.bg}"/>`+M[n](c);
+let uid=0;
+function pat(n,pal,S,R){const id='p'+(uid++);return `<svg width="100%" height="100%"><defs><pattern id="${id}" width="${S}" height="${S}" patternUnits="userSpaceOnUse" patternTransform="rotate(${R})"><svg viewBox="0 0 40 40" width="${S}" height="${S}">${tile(n,P[pal])}</svg></pattern></defs><rect width="100%" height="100%" fill="url(#${id})"/></svg>`}
+const $=id=>document.getElementById(id);
+// Hero
+const sp=w=>w.split('').map(l=>`<span>${l}</span>`).join('');
+$('title').innerHTML=sp('Nirmana')+'<br>'+sp('Batik');
+$('orbs').innerHTML=[[90,'4%','10%',5,'karawo1','merah'],[70,'80%','12%',4,'karawo2','hijau'],[110,'86%','58%',6,'bunga','merah'],[80,'6%','66%',5,'sulaman','hijau'],[60,'48%','86%',4,'karawo3','sogan']].map(o=>`<div class="orb" style="--s:${o[0]}px;--x:${o[1]};--y:${o[2]};--d:${o[3]}s">${pat(o[4],o[5],o[0]/1.5,0)}</div>`).join('');
+// Unsur
+const EL=[
+['Titik','Titik ditemukan pada hiasan bulat di sekitar ranting, ujung tangkai, dan bagian tengah bunga. Dalam komposisi, titik menjadi ornamen pendukung yang memperkaya tampilan motif.','<circle cx="20" cy="20" r="5"/><circle cx="55" cy="25" r="8"/><circle cx="35" cy="60" r="11"/><circle cx="70" cy="68" r="4"/>','foto/titik.jpg'],
+['Garis','Garis terlihat pada sulur tanaman, urat daun, lengkungan kelopak, dan ornamen bertingkat. Garis-garis tersebut membentuk alur visual yang menghubungkan setiap bagian motif.','<path d="M8 70Q25 10 45 45T82 15" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>','foto/garis.jpeg'],
+['Bidang','Bidang ditunjukkan melalui bentuk daun, kelopak bunga, bunga kecil, dan ornamen geometris. Perpaduan bentuk organik dan geometris memberikan variasi pada desain.','<rect x="10" y="10" width="34" height="34" rx="4"/><circle cx="62" cy="30" r="20"/><path d="M12 80L40 52 68 80z"/>','foto/bidang.jpg'],
+['Warna','Menggunakan warna merah maroon, hijau, biru, oranye, dan keemasan. Perpaduan warna tersebut memberikan kontras sekaligus membedakan setiap ornamen.','<rect x="6" y="10" width="18" height="70" fill="#5a3519"/><rect x="26" y="10" width="18" height="70" fill="#1b3768"/><rect x="46" y="10" width="18" height="70" fill="#b5472a"/><rect x="66" y="10" width="18" height="70" fill="#7da35a"/>','foto/warna.jpg'],
+['Tekstur','Tekstur visual terlihat melalui detail urat daun, titik-titik kecil, dan isian dekoratif pada kelopak bunga. Detail tersebut memberikan kesan motif yang lebih kaya.','<path d="M10 20h70M10 34h70M10 48h70M10 62h70M10 76h70" stroke="currentColor" stroke-width="3" stroke-dasharray="3 5"/>','foto/tekstur.jpg'],
+['Ritme','Ritme terbentuk melalui pengulangan bunga, daun, ranting, dan sulur. Pengulangan ini menghasilkan kesinambungan dan alur visual dalam komposisi.','<circle cx="14" cy="45" r="5"/><circle cx="32" cy="45" r="8"/><circle cx="56" cy="45" r="12"/><circle cx="82" cy="45" r="7"/>','foto/ritme.jpg']
+];
+$('els').innerHTML=EL.map(e=>`<div class="card el">${e[3]
+ ?`<img src="${e[3]}" alt="${e[0]}">`
+ :`<svg viewBox="0 0 90 90" fill="var(--ac)" color="var(--ac2)">${e[2]}</svg>`}
+ <h3>${e[0]}</h3><p>${e[1]}</p></div>`).join('');
+document.querySelectorAll('.el').forEach(c=>c.onclick=()=>c.classList.toggle('on'));
+// Lab
+let st={n:'karawo1',p:'merah',s:70,r:0};
+function draw(){$('stage').innerHTML=pat(st.n,st.p,st.s,st.r);$('vs').textContent=st.s;$('vr').textContent=st.r;
+document.querySelectorAll('#cm .chip').forEach(b=>b.classList.toggle('on',b.dataset.k===st.n));
+document.querySelectorAll('#cp .chip').forEach(b=>b.classList.toggle('on',b.dataset.k===st.p))}
+$('cm').innerHTML=K.map(k=>`<button class="chip" data-k="${k}">${INFO[k][0]}</button>`).join('');
+$('cp').innerHTML=['sogan','indigo','merah','hijau'].map(k=>`<button class="chip" data-k="${k}" style="border-color:${P[k].ink}">${k}</button>`).join('');
+$('cm').onclick=e=>{if(e.target.dataset.k){st.n=e.target.dataset.k;draw()}};
+$('cp').onclick=e=>{if(e.target.dataset.k){st.p=e.target.dataset.k;draw()}};
+$('rs').oninput=e=>{st.s=+e.target.value;draw()};
+$('rr').oninput=e=>{st.r=+e.target.value;draw()};
+$('rnd').onclick=()=>{const pk=a=>a[Math.floor(Math.random()*a.length)];st={n:pk(K),p:pk(['sogan','indigo','merah','hijau']),s:30+Math.floor(Math.random()*130),r:Math.floor(Math.random()*90)};$('rs').value=st.s;$('rr').value=st.r;draw()};
+draw();
+// Referensi: nomor, nama motif, lalu gambar
+const PK=['merah','hijau','sogan','indigo'];
+const FT=['foto/karawo-1.png','foto/karawo-2.png','foto/karawo-3.png','foto/karawo-4.png','foto/karawo-5.png'];
+$('refs').innerHTML=K.map((k,i)=>`<div class="card ref"><div class="no">${i+1}</div><h3>${INFO[k][0]}</h3><div class="img"><img src="${FT[i]}" alt="${INFO[k][0]}"></div><p>${INFO[k][1]}</p></div>`).join('');
+// Proses
+const PR=[['Membuat pola','Motif digambar lebih dulu sebagai garis. Di tahap ini komposisi bunga, daun, sulur, dan border ditentukan.','foto/proses-1.png'],
+['Pewarnaan','Garis pola mulai diberi warna keemasan. Warna menegaskan bentuk bunga, daun, dan border.','foto/proses-2.png'],
+['Finishing','Sebagian bidang sudah terisi warna penuh, sebagian masih berupa garis. Bagian demi bagian dirapikan dan dilengkapi.','foto/proses-3.png'],
+['Hasil','Seluruh motif terisi warna: latar merah marun atau hijau, dengan daun biru dan ornamen keemasan. Motif siap dipamerkan.','foto/proses-4.png']];
+let ps=0;
+function proc(){const c=PR[ps];$('pstage').innerHTML=`<img src="${c[2]}" alt="${c[0]}">`;$('pt').textContent=(ps+1)+'. '+c[0];$('pd').textContent=c[1];$('pb').style.width=(ps+1)*25+'%';document.querySelectorAll('#st .chip').forEach((b,i)=>b.classList.toggle('on',i===ps));$('nx').textContent=ps===3?'Ulangi dari awal ↺':'Langkah berikutnya →'}
+$('st').innerHTML=PR.map((c,i)=>`<button class="chip" data-i="${i}">${c[0]}</button>`).join('');
+$('st').onclick=e=>{if(e.target.dataset.i){ps=+e.target.dataset.i;proc()}};
+$('nx').onclick=()=>{ps=(ps+1)%4;proc()};
+proc();
+// Game
+let sc=0,rd=0,ans;
+function q(){ans=K[Math.floor(Math.random()*K.length)];$('gi').innerHTML=pat(ans,PK[Math.floor(Math.random()*4)],50,0);
+const o=[ans];while(o.length<3){const x=K[Math.floor(Math.random()*K.length)];if(!o.includes(x))o.push(x)}o.sort(()=>Math.random()-.5);
+$('go').innerHTML=o.map(k=>`<button class="chip" data-k="${k}">${INFO[k][0]}</button>`).join('')}
+$('go').onclick=e=>{const k=e.target.dataset.k;if(!k)return;rd++;const ok=k===ans;if(ok)sc++;$('gs').textContent=sc;$('gr').textContent=rd;
+$('gf').textContent=ok?'Betul! 🎉 Itu '+INFO[ans][0]+'.':'Hampir! Ini adalah motif '+INFO[ans][0]+'.';$('gi').classList.remove('pop');void $('gi').offsetWidth;$('gi').classList.add('pop');setTimeout(q,1300)};
+q();
+</script>
+</body>
+</html>
